@@ -1,0 +1,1266 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F8F3ED;
+    color: #51443F;
+    font-family: 'DM Sans', sans-serif;
+    padding: 60px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #B77D78;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 16px;
+    color: #81716B;
+    line-height: 1.6;
+}
+/* Navigation Bar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 45px;
+    padding: 20px 0;
+    border-bottom: 1px solid #EBCFD1;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #B77D78;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #51443F;
+    font-size: 14px;
+}
+
+/* Welcome Section */
+
+.welcome {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.small-heading {
+    color: #B77D78;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.welcome h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin: 20px 0;
+    color: #51443F;
+}
+
+.welcome-text {
+    margin-bottom: 25px;
+}
+
+/* Add Memory Button */
+
+.add-memory {
+    background-color: #B77D78;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Memory Cards */
+
+.memories h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 25px;
+    color: #B77D78;
+}
+
+
+
+.memory-card {
+    width: 100%;
+    padding: 15px 15px 22px;
+    background: #FFFCF9;
+    border: 1px solid #F0E5DF;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(81, 68, 63, 0.08);
+    overflow: hidden;
+   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.5s ease;
+}
+
+.memory-card:nth-child(odd) {
+    transform: rotate(-1.5deg);
+}
+
+.memory-card:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+    
+
+.memory-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #8E625F;
+}
+
+.memory-card p {
+    font-size: 13px;
+    color: #81716B;
+    line-height: 1.6;
+}
+
+.memory-photo {
+    height: 200px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #F5E2E0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.memory-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.memory-card:hover .memory-photo img {
+    transform: scale(1.05);
+}
+
+.edit-memory,
+.delete-memory {
+    margin-top: 12px;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.edit-memory {
+    margin-right: 8px;
+    background: #F8F3ED;
+    color: #81716B;
+}
+
+.delete-memory {
+    background: #F5E2E0;
+    color: #B77D78;
+}
+
+.edit-memory:hover,
+.delete-memory:hover {
+    transform: translateY(-2px);
+    opacity: 0.8;
+}
+/* Dear Days - Pinterest Card Upgrade */
+
+.memory-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 35px;
+    align-items: start;
+}
+
+
+.memory-card:hover {
+    transform: translateY(-10px) rotate(0deg);
+    box-shadow: 0 15px 30px rgba(81, 68, 63, 0.14);
+}
+
+
+.memory-photo img {
+    transition: transform 0.4s ease;
+}
+
+
+.edit-memory:hover,
+.delete-memory:hover {
+    transform: translateY(-2px);
+    opacity: 0.8;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .memory-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .memory-card {
+        padding: 10px 10px 16px;
+    }
+
+    .memory-photo {
+        height: 140px;
+    }
+}
+.memory-date {
+    display: block;
+    margin-top: 10px;
+    color: #B77D78;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Favourite Heart Button */
+
+.favourite-memory {
+    background: #F8E9E8;
+    color: #B77D78;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 8px 0;
+    transition: transform 0.2s ease;
+}
+
+.favourite-memory:hover {
+    transform: scale(1.15);
+}
+/* Memory Filter Buttons */
+.memory-filter {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0 35px;
+}
+
+.memory-filter button {
+    padding: 10px 22px;
+    border: 1px solid #E8C9C6;
+    border-radius: 25px;
+    background: #FFFCF9;
+    color: #B77D78;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.memory-filter button.active {
+    background: #B77D78;
+    color: white;
+}
+
+/* Dark mode filter styling */
+.dark-mode .memory-filter button {
+    background: #403642 !important;
+    color: #f5eaf0 !important;
+    border: 1px solid #695768 !important;
+}
+
+.dark-mode .memory-filter button.active {
+    background: #b87591 !important;
+    color: white !important;
+}
+
+.memory-filter button:hover {
+    transform: translateY(-2px);
+}
+/* Memory Search Bar */
+.memory-search {
+    display: flex;
+    justify-content: center;
+    margin: 25px auto;
+    max-width: 450px;
+}
+
+.memory-search input {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid #E8C9C6;
+    border-radius: 30px;
+    background: #FFFCF9;
+    color: #6B5552;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.memory-search input:focus {
+    border-color: #B77D78;
+    box-shadow: 0 0 10px rgba(183, 125, 120, 0.15);
+}
+/* Memory Category Label */
+.memory-category-label {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #F8E9E8;
+    color: #B77D78;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+/* Category Dropdown */
+.memory-category {
+    display: block;
+    margin: 15px auto;
+    padding: 12px 18px;
+    border: 1px solid #E8C9C6;
+    border-radius: 25px;
+    background: #FFFCF9;
+    color: #B77D78;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+/* Memory Sort Dropdown */
+.memory-sort {
+    display: block;
+    margin: 12px auto;
+    padding: 12px 18px;
+    border: 1px solid #E8C9C6;
+    border-radius: 25px;
+    background: #FFFCF9;
+    color: #B77D78;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+/* Export Memories Button */
+.export-btn {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    background: #B77D78;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.export-btn:hover {
+    background: #98645F;
+    transform: translateY(-2px);
+}
+/* Import Memories Button */
+.import-btn {
+    display: block;
+    width: fit-content;
+    margin: 12px auto;
+    padding: 12px 24px;
+    border: 1px solid #B77D78;
+    border-radius: 25px;
+    background: #FFFCF9;
+    color: #B77D78;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.import-btn:hover {
+    background: #B77D78;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Memory Statistics Dashboard */
+.memory-stats {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+}
+
+.stat-card {
+    background: #FFFCF9;
+    border: 1px solid #F0DFD9;
+    border-radius: 18px;
+    padding: 22px;
+    width: 190px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card span {
+    font-size: 25px;
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    color: #B77D78;
+    margin: 10px 0;
+}
+
+.stat-card p {
+    color: #8B7772;
+    font-size: 13px;
+}
+/* Memory Category Statistics */
+
+.category-stats {
+    background: #fff8f6;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.category-stats h3 {
+    margin-bottom: 18px;
+    color: #6b4b4b;
+}
+
+.category-counts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.category-counts p {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    color: #6b4b4b;
+}
+/* Category Filter */
+
+.category-filter {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.category-filter label {
+    color: #6b4b4b;
+    margin-right: 10px;
+}
+
+.category-filter select {
+    padding: 10px 15px;
+    border: 1px solid #ead6d2;
+    border-radius: 10px;
+    background: #fff8f6;
+    color: #6b4b4b;
+    cursor: pointer;
+}
+/* Memory Calendar */
+
+.calendar-section {
+    margin: 60px auto;
+    padding: 30px;
+    max-width: 900px;
+    background: #fff8f8;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.calendar-section h2 {
+    color: #8b5265;
+    margin-bottom: 10px;
+}
+
+.calendar-section > p {
+    color: #987b85;
+    margin-bottom: 25px;
+}
+
+.calendar-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.calendar-controls button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #edcbd6;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.calendar-weekdays span {
+    font-weight: bold;
+    color: #9b6579;
+    padding: 10px 0;
+}
+
+.calendar-days button {
+    padding: 15px 5px;
+    border: 1px solid #f0dce3;
+    border-radius: 10px;
+    background: white;
+    color: #765263;
+    cursor: pointer;
+}
+
+.calendar-days button:hover {
+    background: #f6dce5;
+}
+
+.calendar-days button.has-memory {
+    background: #f4d5df;
+    font-weight: bold;
+}
+
+.calendar-days button.selected {
+    background: #b87591;
+    color: white;
+}
+
+#selectedDateMemories {
+    margin-top: 30px;
+    color: #80566a;
+}
+
+@media (max-width: 600px) {
+    .calendar-section {
+        padding: 15px;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+        gap: 5px;
+    }
+
+    .calendar-days button {
+        padding: 12px 2px;
+    }
+}
+/* Calendar Memory Cards */
+
+#selectedDateMemories > div {
+    background: white;
+    padding: 18px;
+    margin: 15px auto;
+    max-width: 450px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(150, 100, 120, 0.08);
+    text-align: left;
+}
+
+#selectedDateMemories h4 {
+    color: #9b6579;
+    margin-bottom: 10px;
+}
+
+#selectedDateMemories p {
+    color: #806875;
+    margin: 8px 0;
+}
+
+#selectedDateMemories img {
+    display: block;
+    max-width: 100%;
+    object-fit: cover;
+}
+/* Calendar Final Polish */
+
+.calendar-days button {
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+.calendar-days button.has-memory::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    background: #b87591;
+    border-radius: 50%;
+}
+
+.calendar-days button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(184, 117, 145, 0.15);
+}
+
+.calendar-days button.selected {
+    background: #b87591;
+    color: white;
+    transform: scale(1.05);
+}
+
+.calendar-controls button,
+#clearDateSelection {
+    transition: all 0.25s ease;
+}
+
+.calendar-controls button:hover,
+#clearDateSelection:hover {
+    background: #b87591;
+    color: white;
+}
+
+#clearDateSelection {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #edcbd6;
+    color: #765263;
+    cursor: pointer;
+    margin-top: 15px;
+}
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .welcome {
+        padding: 25px 15px;
+    }
+
+    .memory-container {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-stats {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .memory-search {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .memory-search input,
+    .memory-sort {
+        width: 100%;
+    }
+
+    .calendar-section {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .calendar-controls {
+        gap: 10px;
+    }
+
+    .calendar-days button {
+        min-width: 0;
+        padding: 12px 2px;
+        font-size: 13px;
+    }
+
+}
+/* Footer */
+
+.footer {
+    background: #fff0f4;
+    padding: 40px 20px;
+    margin-top: 60px;
+    text-align: center;
+    border-top: 1px solid #f0dce3;
+}
+
+.footer h2 {
+    color: #9b6579;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    color: #806875;
+    margin: 10px 0;
+}
+
+.footer-love {
+    font-style: italic;
+}
+
+.footer small {
+    display: block;
+    margin-top: 20px;
+    color: #a78b96;
+}
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #b87591;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: none;
+}
+
+.back-to-top:hover {
+    background: #8b5265;
+}
+.theme-toggle {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #edcbd6;
+    color: #765263;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    background: #b87591;
+    color: white;
+}
+.dark-mode {
+    background: #1e1b22;
+    color: #f5eaf0;
+}
+
+.dark-mode .navbar,
+.dark-mode .footer {
+    background: #302832;
+}
+
+.dark-mode .calendar-section,
+.dark-mode .memory-card {
+    background: #332b35;
+    color: #f5eaf0;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode p {
+    color: #f5eaf0;
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+    background: #403642;
+    color: white;
+    border: 1px solid #695768;
+}
+
+.dark-mode button {
+    color: white;
+}
+.dark-mode #selectedDateMemories > div {
+    background: #332b35 !important;
+    color: #f5eaf0;
+    border: 1px solid #695768;
+}
+
+.dark-mode #selectedDateMemories h4,
+.dark-mode #selectedDateMemories p {
+    color: #f5eaf0;
+}
+.dark-mode .calendar-days button {
+    background: #403642 !important;
+    color: #f5eaf0 !important;
+    border-color: #695768;
+}
+
+.dark-mode .calendar-days button.has-memory {
+    background: #594052 !important;
+    color: white !important;
+}
+
+.dark-mode .calendar-days button.selected {
+    background: #b87591 !important;
+    color: white !important;
+}
+.dark-mode #todayButton,
+.dark-mode #clearDateSelection {
+    background: #594052 !important;
+    color: white !important;
+    border: 1px solid #695768;
+}
+.dark-mode .calendar-controls button {
+    background: #594052 !important;
+    color: white !important;
+    border: 1px solid #695768;
+}
+.dark-mode .memory-card button {
+    background: #594052 !important;
+    color: #ffffff !important;
+    border: 1px solid #806078 !important;
+}
+
+.dark-mode .memory-card button:hover {
+    background: #b87591 !important;
+}
+.dark-mode .welcome input,
+.dark-mode .welcome select,
+.dark-mode .welcome textarea {
+    background: #403642 !important;
+    color: #ffffff !important;
+    border: 1px solid #695768 !important;
+}
+
+.dark-mode .welcome .add-memory {
+    background: #594052 !important;
+    color: white !important;
+}
+
+.dark-mode .welcome input::placeholder {
+    color: #d8c5d2;
+}
+.dark-mode .memory-stats > div {
+    background: #332b35 !important;
+    color: #f5eaf0 !important;
+    border: 1px solid #695768;
+}
+
+.dark-mode .memory-stats h3,
+.dark-mode .memory-stats p {
+    color: #f5eaf0 !important;
+}
+.dark-mode .category-section,
+.dark-mode .category-container {
+    background: #332b35 !important;
+    color: #f5eaf0 !important;
+}
+
+.dark-mode .category-section button,
+.dark-mode .category-container button {
+    background: #594052 !important;
+    color: white !important;
+    border-color: #695768 !important;
+}
+.dark-mode #importButton {
+    background: #594052 !important;
+    color: white !important;
+    border: 1px solid #695768 !important;
+}
+.dark-mode .import-btn {
+    background: #594052 !important;
+    color: white !important;
+    border: 1px solid #695768 !important;
+}
+
+.dark-mode .import-btn:hover {
+    background: #b87591 !important;
+}
+/* Dark Mode - Category Sections */
+
+.dark-mode .category-stats {
+    background: #332b35 !important;
+    color: #f5eaf0 !important;
+    border: 1px solid #695768;
+}
+
+.dark-mode .category-stats h3 {
+    color: #f5eaf0 !important;
+}
+
+.dark-mode .category-counts p {
+    background: #403642 !important;
+    color: #f5eaf0 !important;
+}
+
+.dark-mode .category-filter {
+    background: transparent;
+    color: #f5eaf0;
+}
+
+.dark-mode .category-filter label {
+    color: #f5eaf0 !important;
+}
+
+.dark-mode .category-filter select {
+    background: #403642 !important;
+    color: #f5eaf0 !important;
+    border-color: #695768 !important;
+}
+
+
+/* Dark Mode Memory Card and Heart Fix */
+
+.dark-mode .memory-card {
+    background: #332b35 !important;
+    color: #f5eaf0 !important;
+    border: 1px solid #695768 !important;
+}
+
+.dark-mode .memory-card h3,
+.dark-mode .memory-card p {
+    color: #f5eaf0 !important;
+}
+
+.dark-mode .memory-card .favourite-memory {
+    background: #594052 !important;
+    color: #ff8fab !important;
+    border: 1px solid #806078 !important;
+    font-size: 20px;
+}
+/* Dark Mode - Empty Photo Area */
+.dark-mode .memory-photo {
+    background: #403642 !important;
+    border: 6px solid #59495b !important;
+}
+/* Professional Navigation Bar */
+
+.navbar {
+    padding: 18px 25px;
+    margin-top: 35px;
+    background: #FFFCF9;
+    border: 1px solid #F0E5DF;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(81, 68, 63, 0.05);
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #B77D78;
+}
+
+.dark-mode .navbar {
+    background: #302832 !important;
+    border-color: #59495b !important;
+}
+
+.dark-mode .nav-links a {
+    color: #f5eaf0;
+}
+
+.dark-mode .nav-links a:hover {
+    color: #e5a5bd;
+}
+/* Professional Hero Section */
+
+.welcome {
+    text-align: center;
+    padding: 95px 20px 85px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.small-heading {
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    color: #B77D78;
+    margin-bottom: 18px;
+}
+
+.welcome h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    line-height: 1.25;
+    margin: 20px 0;
+    color: #51443F;
+}
+
+.welcome-text {
+    font-size: 16px;
+    margin-bottom: 30px;
+    color: #81716B;
+}
+
+.dark-mode .welcome h2,
+.dark-mode .welcome-text {
+    color: #f5eaf0 !important;
+}
+
+.dark-mode .small-heading {
+    color: #e5a5bd !important;
+}
+
+@media (max-width: 600px) {
+    .welcome {
+        padding: 60px 15px;
+    }
+
+    .welcome h2 {
+        font-size: 34px;
+    }
+}
+.memory-category-label {
+    margin-bottom: 12px;
+}
+
+.edit-memory {
+    margin-top: 18px;
+}
+.dark-mode .memory-category-label {
+    display: inline-block;
+    margin-bottom: 15px !important;
+}
+
+.dark-mode .memory-card .edit-memory {
+    margin-top: 15px !important;
+}
+.memory-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: nowrap;
+}
+
+.memory-actions button {
+    margin: 0;
+    height: 36px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Fix Edit and Delete alignment in Dark Mode */
+
+.dark-mode .memory-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.dark-mode .memory-actions .edit-memory,
+.dark-mode .memory-actions .delete-memory {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 14px !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+}
+.memory-card,
+.navbar,
+.footer,
+.calendar-section {
+    transition: background-color 0.4s ease,
+                color 0.4s ease,
+                border-color 0.4s ease,
+                transform 0.5s ease,
+                box-shadow 0.5s ease;
+}
+/* Dear Days - Add Memory Form */
+
+.memory-form {
+    max-width: 550px;
+    width: 90%;
+    margin: 30px auto;
+    padding: 30px;
+    background: #FFFDFC;
+    border: 1px solid #EADBD5;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(120, 85, 75, 0.10);
+    text-align: left;
+}
+
+.memory-form h3 {
+    text-align: center;
+    color: #B77D78;
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+}
+
+.memory-form input,
+.memory-form textarea,
+.memory-form select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 16px;
+    border: 1px solid #E5D5CF;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #51443F;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.memory-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.memory-form input:focus,
+.memory-form textarea:focus,
+.memory-form select:focus {
+    border-color: #B77D78;
+    box-shadow: 0 0 0 3px rgba(183, 125, 120, 0.12);
+}
+
+.memory-form .photo-upload {
+    display: inline-block;
+    padding: 12px 18px;
+    margin-bottom: 15px;
+    background: #F4E8E4;
+    color: #A66F6A;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.memory-form #photoPreview {
+    max-width: 100%;
+    object-fit: cover;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.form-actions button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    background: #B77D78;
+    color: white;
+}
+
+.form-actions button:hover {
+    background: #9F6965;
+}
+
+#cancelMemory {
+    background: #EDE5E1;
+    color: #51443F;
+}
+
+/* Dark Mode */
+
+.dark-mode .memory-form {
+    background: #292321;
+    border-color: #51413D;
+}
+
+.dark-mode .memory-form input,
+.dark-mode .memory-form textarea,
+.dark-mode .memory-form select {
+    background: #3A302D;
+    color: #F5EAE5;
+    border-color: #66514B;
+}
+
+.dark-mode .memory-form h3 {
+    color: #D9A39B;
+}
+
+.dark-mode .memory-form .photo-upload {
+    background: #493936;
+    color: #F0C2B8;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .memory-form {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
+
+/* Hide default photo upload input */
+
+.memory-form input[type="file"][hidden] {
+    display: none;
+}
+.dark-mode #cancelMemory {
+    background: #493936;
+    color: #F5EAE5;
+    border: 1px solid #66514B;
+}
+
+.dark-mode #cancelMemory:hover {
+    background: #5A4540;
+}

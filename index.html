@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dear Days| My Memory Journal</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    
+    <!-- Navigation Bar -->
+<nav class="navbar">
+    <span class="logo">Dear Days ♡</span>
+
+   <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#memories">My Memories</a>
+    <a href="#memories">Gallery</a>
+    <a href="#about">About</a>
+</div>
+    <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+</nav>
+
+<!-- Welcome Section -->
+<section class="welcome" id="home">
+
+    <p class="small-heading">YOUR LITTLE CORNER OF HAPPINESS</p>
+
+    <h2>Collect moments, not things.</h2>
+
+    <p class="welcome-text">
+        Every little moment deserves a place to stay.
+    </p>
+
+    <button class="add-memory" id="addMemoryBtn">
+        + Add a Memory
+    </button>
+
+    <div class="memory-form" id="memoryForm" style="display: none;">
+
+        <h3>Create a New Memory ♡</h3>
+
+        <input
+            type="text"
+            id="memoryTitle"
+            placeholder="Give your memory a title..."
+        >
+
+        <textarea
+            id="memoryDescription"
+            placeholder="Write about this special moment..."
+        ></textarea>
+
+        <input type="date" id="memoryDate">
+
+        <select id="memoryCategory" class="memory-category">
+            <option value="Personal">🌸 Personal</option>
+            <option value="Travel">✈️ Travel</option>
+            <option value="Birthday">🎂 Birthday</option>
+            <option value="Family">👨‍👩‍👧 Family</option>
+            <option value="Friends">💗 Friends</option>
+        </select>
+
+        <label for="photoInput" class="photo-upload">
+            📷 Choose a Photo
+        </label>
+
+        <input type="file" id="photoInput" accept="image/*" hidden>
+
+        <img
+            id="photoPreview"
+            style="display:none; width:200px; margin-top:15px; border-radius:10px;"
+        >
+
+        <div class="form-actions">
+            <button id="saveMemory">Save Memory ♡</button>
+            <button id="cancelMemory">Cancel</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Memory Section -->
+<section class="memories" id="memories">
+    <h2>Little Moments ♡</h2>
+    <!-- Memory Statistics -->
+<div class="memory-stats">
+
+    <div class="stat-card">
+        <span>📖</span>
+        <h3 id="totalMemories">0</h3>
+        <p>Total Memories</p>
+    </div>
+
+    <div class="stat-card">
+        <span>❤️</span>
+        <h3 id="totalFavourites">0</h3>
+        <p>Favourite Memories</p>
+    </div>
+
+    <div class="stat-card">
+        <span>📸</span>
+        <h3 id="totalPhotos">0</h3>
+        <p>Photos Uploaded</p>
+    </div>
+
+    </div>
+    <!--Memory Cateogry Statistics-->
+
+<div class="category-stats">
+
+    <h3>My Memory Categories ♡</h3>
+
+    <div class="category-counts">
+        <p>🌸 Personal: <span id="personalCount">0</span></p>
+        <p>✈️ Travel: <span id="travelCount">0</span></p>
+        <p>🎂 Birthday: <span id="birthdayCount">0</span></p>
+        <p>👨‍👩‍👧 Family: <span id="familyCount">0</span></p>
+        <p>💗 Friends: <span id="friendsCount">0</span></p>
+    </div>
+
+
+</div>
+    <div class="memory-search">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search your memories... 🔍"
+    >
+    <select id="sortMemories" class="memory-sort" onchange="displayMemories()">
+    <option value="newest">Newest First</option>
+    <option value="oldest">Oldest First</option>
+</select>
+
+</div>
+
+    <div class="memory-filter">
+    <button id="showAll" class="active">All Memories</button>
+    <button id="showFavourites">Favourites ❤️</button>
+</div>
+<div class="category-filter">
+    <label for="filterCategory">Explore by Category:</label>
+
+    <select id="filterCategory">
+        <option value="all">All Categories</option>
+        <option value="Personal">🌸 Personal</option>
+        <option value="Travel">✈️ Travel</option>
+        <option value="Birthday">🎂 Birthday</option>
+        <option value="Family">👨‍👩‍👧 Family</option>
+        <option value="Friends">💗 Friends</option>
+    </select>
+</div>
+<button id="exportMemories" class="export-btn">
+    ↓ Export My Memories
+</button>
+<label for="importMemories" class="import-btn">
+    ↑ Import My Memories
+</label>
+
+<input
+    type="file"
+    id="importMemories"
+    accept=".json"
+    hidden
+>
+
+    <div class="memory-container">
+
+    </div>
+</section>
+<!-- Calendar Section -->
+<section class="calendar-section">
+
+    <h2>Memory Calendar ♡</h2>
+    <p>Find your special moments by date.</p>
+
+    <div class="calendar-controls">
+        <button id="prevMonth">←</button>
+        <h3 id="calendarMonth"></h3>
+        <button id="nextMonth">→</button>
+        <button id="todayButton">Today</button>
+    </div>
+
+    <div class="calendar-weekdays">
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+    </div>
+
+    <div id="calendarDays" class="calendar-days"></div>
+    <button id="clearDateSelection">Clear Selection</button>
+
+    <div id="selectedDateMemories">
+        <h3>Select a date to see memories ♡</h3>
+    </div>
+
+</section>
+<!-- Footer Section -->
+ <button id="backToTop" class="back-to-top">↑</button>
+<footer class="footer" id="about">
+
+    <h2>Dear Days ♡</h2>
+
+    <p>Every memory tells a beautiful story.</p>
+
+    <p class="footer-love">Made with ♡ and little moments.</p>
+
+    <small>© 2026 Dear Days. All rights reserved.</small>
+
+</footer>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
