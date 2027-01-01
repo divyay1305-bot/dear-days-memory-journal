@@ -140,7 +140,7 @@ p {
     min-width: 200px;
     overflow: hidden;
     border-radius: 12px;
-    background: #F5E2E0;
+    background: linear-gradient(135deg, #F8F3ED, #F0E2DF);
     display: flex;
     justify-content: center;
     align-items: center;
